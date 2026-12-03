@@ -14,6 +14,7 @@ Small command-line utilities I use, plus a few [Raycast](https://www.raycast.com
 | `getpod` | Downloads a video's audio as an mp3 with chapters and cover art, at podcast-grade bitrate |
 | `header` | Prints a delimited file's header row, one numbered column per line (`header samples.csv`) |
 | `line` | Prints one numbered line of a file or stdin (e.g. `line 3 notes.txt`) |
+| `m4b2mp3` | Converts m4b audiobooks to mono mp3s with the cover art, chapters and tags kept, written as `<name>_.mp3` (`m4b2mp3 *.m4b`) |
 | `mkcountdown` | Creates a small .mp4 file with a countdown timer ending in an audible beep. |
 | `mkindex` | Prints HTML linking every file under the current directory (`mkindex > index.html`) |
 | `mksh` | Scaffolds a new executable shell script and opens it in `$EDITOR` |
@@ -25,15 +26,15 @@ Small command-line utilities I use, plus a few [Raycast](https://www.raycast.com
 | `peek` | Lines up a CSV or TSV into readable columns and pages through it with long lines cut off |
 | `rename` | Renames files with a Perl expression (Robin Barker's `rename`) |
 | `serve` | Serves a directory on localhost only and opens it in the browser (`serve site/ 9000`; defaults to the current directory on port 8000) |
-| `tomp3` | Extracts mono, podcast-quality mp3 audio from video files (`tomp3 *.mp4`) |
-| `togif` | Converts a short video into a looping gif at low, medium or high quality (`togif clip.mp4 high`); warns past 10 seconds and refuses past 20 |
 | `trash` | Moves files to the trash instead of deleting them permanently |
+| `vid2gif` | Converts a short video into a looping gif at low, medium or high quality (`vid2gif clip.mp4 high`); warns past 10 seconds and refuses past 20 |
+| `vid2mp3` | Extracts mono, podcast-quality mp3 audio from video files (`vid2mp3 *.mp4`) |
 | `vidstitch` | Joins an intro, main clip and outro with short crossfades and evens out their volume (`vidstitch intro.mp4 talk.mov outro.mp4 final.mp4`) |
 | `ytdl` | Downloads video from YouTube (or anywhere yt-dlp supports) as widely playable h264/m4a mp4; `--subs` embeds English subtitles |
 
 Put this directory on your `PATH`, or symlink individual scripts somewhere that already is.
 
-Most of these need nothing beyond what macOS ships with. `getpod` and `ytdl` need [yt-dlp](https://github.com/yt-dlp/yt-dlp), `tomp3`, `togif`, `vidstitch` and `mkcountdown` need [ffmpeg](https://ffmpeg.org), `pdf2img` needs [ImageMagick](https://imagemagick.org) and [Ghostscript](https://www.ghostscript.com) (ImageMagick calls `gs` to read PDFs and fails without it), and `extract` calls `unrar`, `7z` or `cabextract` when it runs into those formats.
+Most of these need nothing beyond what macOS ships with. `getpod` and `ytdl` need [yt-dlp](https://github.com/yt-dlp/yt-dlp), `vid2mp3`, `vid2gif`, `m4b2mp3`, `vidstitch` and `mkcountdown` need [ffmpeg](https://ffmpeg.org), `pdf2img` needs [ImageMagick](https://imagemagick.org) and [Ghostscript](https://www.ghostscript.com) (ImageMagick calls `gs` to read PDFs and fails without it), and `extract` calls `unrar`, `7z` or `cabextract` when it runs into those formats.
 
 ## Raycast scripts
 

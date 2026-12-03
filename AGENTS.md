@@ -22,7 +22,7 @@ Follow the preamble with a comment block saying what the script does and showing
 # $ line 3 notes.txt
 ```
 
-Scripts that take arguments define `help` and `usage`, then print both and exit 0 when called with none. See `tomp3` or `line`.
+Scripts that take arguments define `help` and `usage`, then print both and exit 0 when called with none. See `vid2mp3` or `line`.
 
 Guard macOS-only scripts on `uname`, the way `trash` does.
 

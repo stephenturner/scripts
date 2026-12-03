@@ -4,7 +4,7 @@ set -u
 set -o pipefail
 
 # Pulls the audio out of video files into mono mp3s sized for speech. E.g.:
-# $ tomp3 *.mp4
+# $ vid2mp3 *.mp4
 # Anything ffmpeg can read works (mov, mkv, m4v), and the output is the
 # input's name with .mp3 in place of its extension, next to the original.
 # Existing mp3s are left alone rather than overwritten, so re-running this

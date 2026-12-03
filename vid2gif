@@ -5,8 +5,8 @@ set -o pipefail
 
 # Turns a short video into a looping gif with a per-video palette, so colors
 # hold up better than ffmpeg's default 256-color dither. E.g.:
-# $ togif clip.mp4
-# $ togif clip.mp4 high
+# $ vid2gif clip.mp4
+# $ vid2gif clip.mp4 high
 # Output is the input's name with .gif in place of its extension, next to the
 # original. Gifs get big fast: anything over 10 seconds gets a warning and
 # anything over 20 is refused.
