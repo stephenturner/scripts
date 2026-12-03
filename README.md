@@ -21,6 +21,7 @@ Small command-line utilities I use, plus a few [Raycast](https://www.raycast.com
 | `pasta` | Prints the system clipboard's contents |
 | `pastas` | Watches the clipboard and prints each new value as it's copied |
 | `path` | Prints the full path of its arguments |
+| `pdf2img` | Renders each page of a PDF to a 300 dpi JPEG in a `<file>.pdf.images/` folder (`pdf2img slides.pdf`) |
 | `peek` | Lines up a CSV or TSV into readable columns and pages through it with long lines cut off |
 | `rename` | Renames files with a Perl expression (Robin Barker's `rename`) |
 | `serve` | Serves a directory on localhost only and opens it in the browser (`serve site/ 9000`; defaults to the current directory on port 8000) |
@@ -32,8 +33,24 @@ Small command-line utilities I use, plus a few [Raycast](https://www.raycast.com
 
 Put this directory on your `PATH`, or symlink individual scripts somewhere that already is.
 
-Most of these need nothing beyond what macOS ships with. `getpod` and `ytdl` need [yt-dlp](https://github.com/yt-dlp/yt-dlp), `tomp3`, `togif`, `vidstitch` and `mkcountdown` need [ffmpeg](https://ffmpeg.org), and `extract` calls `unrar`, `7z` or `cabextract` when it runs into those formats.
+Most of these need nothing beyond what macOS ships with. `getpod` and `ytdl` need [yt-dlp](https://github.com/yt-dlp/yt-dlp), `tomp3`, `togif`, `vidstitch` and `mkcountdown` need [ffmpeg](https://ffmpeg.org), `pdf2img` needs [ImageMagick](https://imagemagick.org) and [Ghostscript](https://www.ghostscript.com) (ImageMagick calls `gs` to read PDFs and fails without it), and `extract` calls `unrar`, `7z` or `cabextract` when it runs into those formats.
 
 ## Raycast scripts
 
 The `raycast/` directory has scripts for shortening DOIs, fetching BibTeX from a DOI, stripping tracking parameters off a URL, converting Markdown to RTF, bolding clipboard text with Unicode, replacing curly quotes and dashes with ASCII, and counting the words on the clipboard. They're macOS only. See [raycast/README.md](raycast/README.md) for setup.
+
+## Quick Actions
+
+The `quick-actions/` directory holds Finder Quick Actions, which show up when you right-click a file and choose Quick Actions. `pdf2img.workflow` does the same thing as the `pdf2img` script for the selected PDFs, so it needs ImageMagick and Ghostscript too.
+
+Install them by copying, not symlinking:
+
+```bash
+mkdir -p ~/Library/Services && cp -R quick-actions/*.workflow ~/Library/Services/
+```
+
+Automator edits only the installed copy, so after changing one in Automator, copy it back and commit it:
+
+```bash
+cp -R ~/Library/Services/<name>.workflow quick-actions/
+```

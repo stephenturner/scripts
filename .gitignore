@@ -16,3 +16,5 @@
 *.html
 *.csv
 
+# Automator regenerates these Quick Action previews on every save
+**/*.workflow/Contents/QuickLook/

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Single-file command-line utilities, plus Raycast script commands in `raycast/`. There is no build step, no test suite, and no package manifest. Each script stands alone and is meant to be readable in one screen.
+Single-file command-line utilities, plus Raycast script commands in `raycast/` and Finder Quick Actions in `quick-actions/`. There is no build step, no test suite, and no package manifest. Each script stands alone and is meant to be readable in one screen.
 
 ## Adding a utility
 
@@ -42,6 +42,16 @@ Raycast runs script commands with `LC_ALL=UTF-8`. That is not a valid locale nam
 - `perl -CSD` prints "Setting locale failed" to stderr, which Raycast surfaces instead of the script's own output.
 
 Both were the actual cause of bugs that looked like logic errors. Check the encoding before suspecting the code.
+
+## Quick Actions
+
+Each action is an Automator `.workflow` bundle in `quick-actions/`.
+
+Automator runs shell steps with a minimal `PATH`, so the script inside has to set `PATH` itself. The existing one starts with `export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"`.
+
+Automator rewrites the preview images in `Contents/QuickLook/` on every save. Nothing needs them, and they are gitignored.
+
+When an action duplicates a command-line script, as `pdf2img.workflow` does `pdf2img`, the two must produce the same output, so change them together. Every action gets a mention in the Quick Actions section of `README.md`.
 
 ## Documentation
 

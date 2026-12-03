@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+set -e
+set -u
+set -o pipefail
+
+# Renders every page of a PDF to its own JPEG. E.g.:
+# $ pdf2img slides.pdf
+# Pages go in a folder named after the PDF with .images on the end
+# (slides.pdf.images/page-001.jpg, page-002.jpg, ...), next to the original.
+# Numbering starts at 1 and is zero-padded so the files sort in page order.
+# Transparent areas come out white. Re-running overwrites what's there.
+
+help='Renders each page of a PDF to a 300 dpi JPEG'
+usage="Usage: $0 <pdf files>"
+
+dpi=300
+
+if [ $# -eq 0 ]; then
+    printf '\n%s\n%s\n\n' "$help" "$usage"
+    exit 0
+fi
+
+if ! hash magick 2>/dev/null; then
+    echo "$0: magick is not on your PATH (brew install imagemagick)" >&2
+    exit 1
+fi
+
+# ImageMagick hands PDFs to Ghostscript and fails without it
+if ! hash gs 2>/dev/null; then
+    echo "$0: gs is not on your PATH; ImageMagick needs it to read PDFs (brew install ghostscript)" >&2
+    exit 1
+fi
+
+status=0
+
+for f in "$@"; do
+    if [ ! -f "$f" ]; then
+        echo "$f: not a regular file" >&2
+        status=1
+        continue
+    fi
+
+    outdir="${f}.images"
+    mkdir -p "$outdir"
+    echo "$f -> $outdir/"
+
+    if ! magick -density "$dpi" "$f" \
+        -background white -alpha remove -alpha off \
+        -quality 100 \
+        -scene 1 \
+        "$outdir/page-%03d.jpg"
+    then
+        echo "$f: magick failed" >&2
+        status=1
+    fi
+done
+
+exit $status
