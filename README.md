@@ -6,6 +6,7 @@ Small command-line utilities I use, plus a few [Raycast](https://www.raycast.com
 
 | Script | What it does |
 | --- | --- |
+| `audio2mp3` | Re-encodes spoken audio (m4b, mp3, ...) as mono mp3s with the cover art, chapters and tags kept, written as `<name>_.mp3` (`audio2mp3 *.m4b`) |
 | `body` | Runs a command on everything except the first line (e.g. `echo -e "header\n3\n1" \| body sort`) |
 | `copy` | Copies stdin to the system clipboard |
 | `denote` | Copies a .pptx to `_.pptx` with all speaker notes stripped, everything else untouched |
@@ -14,7 +15,6 @@ Small command-line utilities I use, plus a few [Raycast](https://www.raycast.com
 | `getpod` | Downloads a video's audio as an mp3 with chapters and cover art, at podcast-grade bitrate |
 | `header` | Prints a delimited file's header row, one numbered column per line (`header samples.csv`) |
 | `line` | Prints one numbered line of a file or stdin (e.g. `line 3 notes.txt`) |
-| `m4b2mp3` | Converts m4b audiobooks to mono mp3s with the cover art, chapters and tags kept, written as `<name>_.mp3` (`m4b2mp3 *.m4b`) |
 | `mkcountdown` | Creates a small .mp4 file with a countdown timer ending in an audible beep. |
 | `mkindex` | Prints HTML linking every file under the current directory (`mkindex > index.html`) |
 | `mksh` | Scaffolds a new executable shell script and opens it in `$EDITOR` |
@@ -34,7 +34,7 @@ Small command-line utilities I use, plus a few [Raycast](https://www.raycast.com
 
 Put this directory on your `PATH`, or symlink individual scripts somewhere that already is.
 
-Most of these need nothing beyond what macOS ships with. `getpod` and `ytdl` need [yt-dlp](https://github.com/yt-dlp/yt-dlp), `vid2mp3`, `vid2gif`, `m4b2mp3`, `vidstitch` and `mkcountdown` need [ffmpeg](https://ffmpeg.org), `pdf2img` needs [ImageMagick](https://imagemagick.org) and [Ghostscript](https://www.ghostscript.com) (ImageMagick calls `gs` to read PDFs and fails without it), and `extract` calls `unrar`, `7z` or `cabextract` when it runs into those formats.
+Most of these need nothing beyond what macOS ships with. `getpod` and `ytdl` need [yt-dlp](https://github.com/yt-dlp/yt-dlp), `audio2mp3`, `vid2mp3`, `vid2gif`, `vidstitch` and `mkcountdown` need [ffmpeg](https://ffmpeg.org), `pdf2img` needs [ImageMagick](https://imagemagick.org) and [Ghostscript](https://www.ghostscript.com) (ImageMagick calls `gs` to read PDFs and fails without it), and `extract` calls `unrar`, `7z` or `cabextract` when it runs into those formats.
 
 ## Raycast scripts
 

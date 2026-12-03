@@ -3,16 +3,17 @@ set -e
 set -u
 set -o pipefail
 
-# Converts m4b audiobooks to mono mp3s, keeping the cover art, chapters and
-# tags. E.g.:
-# $ m4b2mp3 *.m4b
-# The output goes next to the original as <name>_.mp3, so book.m4b becomes
-# book_.mp3. Existing outputs are left alone rather than overwritten.
+# Re-encodes spoken audio (audiobooks, lectures, podcasts) as mono mp3s sized
+# for speech, keeping the cover art, chapters and tags. E.g.:
+# $ audio2mp3 *.m4b
+# Anything ffmpeg can read works (m4b, m4a, mp3, flac). The output goes next
+# to the original as <name>_.mp3, so book.m4b becomes book_.mp3 and an mp3
+# input is never overwritten. Existing outputs are left alone.
 
-help='Converts m4b audiobooks to mono mp3s, keeping cover art and chapters'
-usage="Usage: $0 <m4b files>"
+help='Re-encodes spoken audio as mono mp3s, keeping cover art and chapters'
+usage="Usage: $0 <audio files>"
 
-# 48k mono at 22.05 kHz is about 21 MB an hour and plenty for narration
+# 48k mono at 22.05 kHz is about 21 MB an hour and plenty for speech
 bitrate='48k'
 rate=22050
 
@@ -44,7 +45,7 @@ for f in "$@"; do
 
     echo "$f -> $out"
 
-    # ffmpeg exposes the m4b's cover as a video stream. Mapping 0:v:0? copies
+    # ffmpeg exposes an embedded cover as a video stream. Mapping 0:v:0? copies
     # it into an ID3 picture frame when there is one and is a no-op when there
     # isn't. Only the first audio and picture streams are mapped, so chapter
     # text tracks don't trip up the mp3 muxer. -nostdin keeps ffmpeg from
