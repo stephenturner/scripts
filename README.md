@@ -38,7 +38,7 @@ Most of these need nothing beyond what macOS ships with. `getpod` and `ytdl` nee
 
 ## Raycast scripts
 
-The `raycast/` directory has scripts for shortening DOIs, fetching BibTeX from a DOI, stripping tracking parameters off a URL, converting Markdown to RTF, bolding clipboard text with Unicode, replacing curly quotes and dashes with ASCII, and counting the words on the clipboard. They're macOS only. See [raycast/README.md](raycast/README.md) for setup.
+The `raycast/` directory has scripts for shortening DOIs, fetching BibTeX from a DOI, stripping tracking parameters off a URL, converting Markdown to RTF, bolding clipboard text with Unicode, replacing curly quotes and dashes with ASCII, counting the words on the clipboard, and saving clipboard text to iCloud Drive for listening to in ElevenReader. They're macOS only. See [raycast/README.md](raycast/README.md) for setup.
 
 ## Quick Actions
 
