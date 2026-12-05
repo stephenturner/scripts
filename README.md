@@ -9,6 +9,7 @@ Small command-line utilities I use, plus a few [Raycast](https://www.raycast.com
 | `audio2mp3` | Re-encodes spoken audio (m4b, mp3, ...) as mono mp3s with the cover art, chapters and tags kept, written as `<name>_.mp3` (`audio2mp3 *.m4b`) |
 | `body` | Runs a command on everything except the first line (e.g. `echo -e "header\n3\n1" \| body sort`) |
 | `copy` | Copies stdin to the system clipboard |
+| `csv2md` | Copies a CSV to the clipboard as a Markdown table for pasting into GitHub; `-f` writes it beside the CSV as `<file>.csv.md` instead |
 | `denote` | Copies a .pptx to `_.pptx` with all speaker notes stripped, everything else untouched |
 | `extract` | Unpacks any archive (zip, tar.gz, rar, 7z, ...) based on its extension |
 | `fixms` | Fixes Windows (CRLF) and classic Mac (CR) line endings in place |

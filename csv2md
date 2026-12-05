@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""Turn a CSV into a GitHub-flavored Markdown table.
+
+By default the table goes on the clipboard, ready to paste into an issue,
+PR or README. With -f it is written beside the CSV instead, as <file>.csv.md.
+The first row is the header. Short rows are padded with empty cells, pipes
+in a cell are escaped, and line breaks inside a quoted cell become <br>.
+
+Usage:
+    csv2md data.csv        # copy the table to the clipboard
+    csv2md -f data.csv     # write data.csv.md
+    csv2md -f *.csv        # one .md per CSV
+"""
+
+import csv
+import os
+import shutil
+import subprocess
+import sys
+
+
+def cell(text):
+    """Make one CSV field safe to sit inside a Markdown table cell."""
+    text = text.replace("\r\n", "\n").replace("\r", "\n").strip()
+    return text.replace("|", "\\|").replace("\n", "<br>")
+
+
+def to_markdown(rows):
+    """Render a list of rows (header first) as an aligned Markdown table."""
+    rows = [[cell(c) for c in row] for row in rows if row]
+    if not rows:
+        return ""
+    ncol = max(len(r) for r in rows)
+    rows = [r + [""] * (ncol - len(r)) for r in rows]
+    widths = [max(3, *(len(r[i]) for r in rows)) for i in range(ncol)]
+
+    def line(r):
+        return "| " + " | ".join(c.ljust(w) for c, w in zip(r, widths)) + " |"
+
+    out = [line(rows[0]), line(["-" * w for w in widths])]
+    out += [line(r) for r in rows[1:]]
+    return "\n".join(out) + "\n"
+
+
+def read_csv(path):
+    # utf-8-sig drops the byte-order mark Excel puts at the front
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        return list(csv.reader(f))
+
+
+def clipboard(text):
+    if shutil.which("pbcopy"):
+        cmd = ["pbcopy"]
+    elif shutil.which("xclip"):
+        cmd = ["xclip", "-selection", "clipboard"]
+    else:
+        raise OSError("cannot find pbcopy or xclip")
+    # pbcopy transcodes to Mac OS Roman under a broken locale (Raycast sets
+    # LC_ALL=UTF-8), so name a real one
+    env = dict(os.environ, LC_ALL="en_US.UTF-8")
+    subprocess.run(cmd, input=text.encode("utf-8"), env=env, check=True)
+
+
+def main(argv):
+    help_ = "Turns a CSV into a Markdown table on the clipboard, or beside it with -f"
+    usage = "Usage: csv2md [-f] file.csv [file.csv ...]"
+    to_file = False
+    paths = []
+    for arg in argv:
+        if arg in ("-f", "--file"):
+            to_file = True
+        elif arg in ("-h", "--help"):
+            print(__doc__.strip())
+            return 0
+        else:
+            paths.append(arg)
+
+    if not paths:
+        print(f"\n{help_}\n{usage}\n")
+        return 0
+
+    failed = False
+    tables = []
+    for path in paths:
+        try:
+            md = to_markdown(read_csv(path))
+        except (OSError, UnicodeDecodeError, csv.Error) as err:
+            sys.stderr.write(f"{path}: {err}\n")
+            failed = True
+            continue
+        if not md:
+            sys.stderr.write(f"{path}: empty, skipping\n")
+            failed = True
+            continue
+
+        if to_file:
+            out = path + ".md"
+            with open(out, "w", encoding="utf-8") as f:
+                f.write(md)
+            print(f"{path} -> {out}")
+        else:
+            tables.append(md)
+
+    if tables:
+        try:
+            clipboard("\n".join(tables))
+        except (OSError, subprocess.CalledProcessError) as err:
+            sys.stderr.write(f"csv2md: {err}\n")
+            return 1
+        n = len(tables)
+        print(f"Copied {n} table{'s' if n > 1 else ''} to the clipboard")
+
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
