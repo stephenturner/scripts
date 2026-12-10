@@ -43,13 +43,16 @@ The `raycast/` directory has scripts for shortening DOIs, fetching BibTeX from a
 
 ## Quick Actions
 
-The `quick-actions/` directory holds Finder Quick Actions, which show up when you right-click a file and choose Quick Actions. `pdf2img.workflow` does the same thing as the `pdf2img` script for the selected PDFs, so it needs ImageMagick and Ghostscript too.
+The `quick-actions/` directory holds Finder Quick Actions, which show up when you right-click a file and choose Quick Actions. `pdf2img.workflow` does the same thing as the `pdf2img` script for the selected PDFs, so it needs ImageMagick and Ghostscript too. `open-in-positron.workflow` opens the selected file or folder in [Positron](https://positron.posit.co/).
 
-Install them by copying, not symlinking:
+Install them by copying, not symlinking, then rebuild the Services cache so Finder sees them without a logout:
 
 ```bash
 mkdir -p ~/Library/Services && cp -R quick-actions/*.workflow ~/Library/Services/
+/System/Library/CoreServices/pbs -update
 ```
+
+Double-clicking a `.workflow` in Finder also installs it, but the installer moves the bundle into `~/Library/Services` rather than copying it, which deletes it from the repo. If an action still doesn't appear, check that it's ticked in System Settings > Keyboard > Keyboard Shortcuts > Services, or run `killall Finder`.
 
 Automator edits only the installed copy, so after changing one in Automator, copy it back and commit it:
 
